@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Priyesh Pandey' } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="Priyesh Pandey — Software Engineer. Projects, work, and contact." />
+    <title>{title}</title>
+  </head>
+  <body class="bg-base text-white min-h-screen font-sans antialiased">
+    <slot />
+  </body>
+</html>

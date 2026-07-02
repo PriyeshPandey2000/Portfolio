@@ -1,0 +1,35 @@
+---
+import type { Experience } from '../data/experience';
+
+interface Props {
+  item: Experience;
+}
+
+const { item } = Astro.props;
+---
+
+<div class="p-4 flex flex-col gap-3 hover:bg-neon/[0.02] transition-colors">
+  <div class="flex flex-col gap-0.5">
+    <div class="flex items-start justify-between gap-4">
+      <h3 class="font-mono font-semibold text-white text-sm">{item.role}</h3>
+      <span class="font-mono text-[10px] uppercase tracking-widest text-gray-600 shrink-0">{item.period}</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="font-mono text-[10px] text-neon uppercase tracking-widest">{item.company}</span>
+      <span class="text-gray-700 text-[10px]">·</span>
+      <span class="font-mono text-[10px] text-gray-600 uppercase tracking-widest">{item.location}</span>
+    </div>
+  </div>
+
+  <ul class="flex flex-col gap-1.5">
+    {item.bullets.map((b) => (
+      <li class="text-gray-500 text-xs leading-relaxed pl-3 border-l border-border">{b}</li>
+    ))}
+  </ul>
+
+  <div class="flex flex-wrap gap-1.5">
+    {item.stack.map((t) => (
+      <span class="font-mono text-[10px] uppercase tracking-widest px-1.5 py-0.5 border border-border text-gray-600">{t}</span>
+    ))}
+  </div>
+</div>
