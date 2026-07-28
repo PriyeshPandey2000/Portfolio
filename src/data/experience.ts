@@ -11,7 +11,7 @@ export const experience: Experience[] = [
   {
     role: 'Member of Technical Staff',
     company: 'Sphota',
-    period: 'Current',
+    period: 'Jun 2024 – Present',
     location: 'Bangalore, India',
     bullets: [
       'Architected distributed SERP scraping platform end-to-end — Puppeteer with anti-detection (rotating proxies, browser fingerprint spoofing, timezone/patch-level masking); job queue via NestJS + BullMQ/Redis with retry, rate limiting, and multi-provider failover.',
