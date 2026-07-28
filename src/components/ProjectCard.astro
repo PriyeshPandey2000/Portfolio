@@ -61,7 +61,12 @@ const repoPath = project.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1] ?? nu
       if (!res.ok) return;
       const link = res.headers.get('Link');
       const match = link?.match(/page=(\d+)>; rel="last"/);
-      if (match) el.textContent = `// ${match[1]} commits`;
+      if (match) {
+        el.textContent = `// ${match[1]} commits`;
+      } else {
+        const data = await res.json();
+        if (Array.isArray(data)) el.textContent = `// ${data.length} commit${data.length !== 1 ? 's' : ''}`;
+      }
     } catch {}
   });
 </script>
