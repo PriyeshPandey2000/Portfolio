@@ -2,12 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
+import SerpArchitecture from '../components/SerpArchitecture/index';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
+
+const [sphota, ...otherExperience] = experience;
 ---
 
 <Layout>
-  <main class="max-w-2xl mx-auto px-6 py-16 flex flex-col gap-16">
+
+  <!-- Top constrained content -->
+  <div class="max-w-2xl mx-auto px-6 pt-16 flex flex-col gap-16">
 
     <!-- Header -->
     <section class="flex flex-col gap-5">
@@ -22,19 +27,34 @@ import { experience } from '../data/experience';
       <div class="flex flex-wrap gap-0 border border-border divide-x divide-border w-fit">
         <a href="https://github.com/PriyeshPandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">GitHub ↗</a>
         <a href="https://linkedin.com/in/priyeshpandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">LinkedIn ↗</a>
-<a href="mailto:priyeshpandey2000@gmail.com" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">Email ↗</a>
+        <a href="mailto:priyeshpandey2000@gmail.com" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">Email ↗</a>
       </div>
     </section>
 
-    <!-- Experience -->
+    <!-- Experience label + Sphota item -->
     <section class="flex flex-col gap-4">
       <span class="font-mono text-[10px] uppercase tracking-widest text-gray-600">// experience</span>
-      <div class="flex flex-col border border-border divide-y divide-border">
-        {experience.map((item) => (
-          <ExperienceItem item={item} />
-        ))}
+      <div class="border border-border">
+        <ExperienceItem item={sphota} />
       </div>
     </section>
+
+  </div>
+
+  <!-- Full-width architecture — lives outside the constrained column -->
+  <div class="w-[90%] mx-auto border border-border">
+    <SerpArchitecture client:only="react" />
+  </div>
+
+  <!-- Bottom constrained content -->
+  <div class="max-w-2xl mx-auto px-6 pb-16 pt-16 flex flex-col gap-16">
+
+    <!-- Rest of experience items -->
+    <div class="flex flex-col border border-border divide-y divide-border">
+      {otherExperience.map((item) => (
+        <ExperienceItem item={item} />
+      ))}
+    </div>
 
     <!-- Projects -->
     <section class="flex flex-col gap-4">
@@ -52,5 +72,6 @@ import { experience } from '../data/experience';
       <span class="font-mono text-[10px] text-gray-700">{new Date().getFullYear()}</span>
     </footer>
 
-  </main>
+  </div>
+
 </Layout>

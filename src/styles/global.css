@@ -3,7 +3,7 @@
 
 @theme {
   --color-neon: #00FF94;
-  --color-base: #050505;
+  --color-base: #121212;
   --color-surface: #0A0A0A;
   --color-border: #1F1F1F;
   --font-sans: 'Inter', sans-serif;
@@ -19,6 +19,29 @@
   box-sizing: border-box;
 }
 
-html {
-  background-color: #050505;
+html, body {
+  background-color: #121212;
+  overflow-x: clip;
+}
+
+@keyframes serpFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Override React Flow defaults */
+.react-flow__controls-button {
+  background: #0A0A0A !important;
+  border-color: #1F1F1F !important;
+  border-bottom-color: #1F1F1F !important;
+  color: #4B5563 !important;
+  fill: #4B5563 !important;
+}
+.react-flow__controls-button:hover {
+  background: #111 !important;
+  color: #9CA3AF !important;
+  fill: #9CA3AF !important;
+}
+.react-flow__edge-path {
+  stroke-linecap: square;
 }
