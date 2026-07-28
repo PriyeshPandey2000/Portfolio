@@ -6,12 +6,21 @@ interface Props {
 }
 
 const { project } = Astro.props;
+
+const repoPath = project.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1] ?? null;
 ---
 
 <div class="p-4 flex flex-col gap-2.5 hover:bg-neon/[0.03] transition-colors group">
   <div class="flex items-start justify-between gap-4">
-    <h3 class="font-mono font-semibold text-white text-sm group-hover:text-neon transition-colors">{project.name}</h3>
-    <div class="flex gap-3 shrink-0">
+    {project.link ? (
+      <a href={project.link} target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-white text-sm group-hover:text-neon transition-colors cursor-pointer">{project.name}</a>
+    ) : (
+      <h3 class="font-mono font-semibold text-white text-sm group-hover:text-neon transition-colors">{project.name}</h3>
+    )}
+    <div class="flex items-center gap-3 shrink-0">
+      {repoPath && (
+        <span class="font-mono text-[10px] text-gray-400 commit-count" data-repo={repoPath}></span>
+      )}
       {project.github && (
         <a
           href={project.github}
@@ -43,3 +52,16 @@ const { project } = Astro.props;
     ))}
   </div>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.commit-count[data-repo]').forEach(async (el) => {
+    const repo = el.dataset.repo;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`);
+      if (!res.ok) return;
+      const link = res.headers.get('Link');
+      const match = link?.match(/page=(\d+)>; rel="last"/);
+      if (match) el.textContent = `// ${match[1]} commits`;
+    } catch {}
+  });
+</script>

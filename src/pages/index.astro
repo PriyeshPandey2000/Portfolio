@@ -6,10 +6,12 @@ import SerpArchitecture from '../components/SerpArchitecture/index';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 
+
 const [sphota, ...otherExperience] = experience;
 ---
 
 <Layout>
+<main>
 
   <!-- Top constrained content -->
   <div class="max-w-2xl mx-auto px-6 pt-16 flex flex-col gap-16">
@@ -27,7 +29,14 @@ const [sphota, ...otherExperience] = experience;
       <div class="flex flex-wrap gap-0 border border-border divide-x divide-border w-fit">
         <a href="https://github.com/PriyeshPandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">GitHub ↗</a>
         <a href="https://linkedin.com/in/priyeshpandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">LinkedIn ↗</a>
-        <a href="mailto:priyeshpandey2000@gmail.com" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">Email ↗</a>
+        <span class="flex items-center gap-2 px-4 py-2">
+          <span class="font-mono text-[10px] text-gray-400 select-all">priyeshpandey2000@gmail.com</span>
+          <button
+            onclick="navigator.clipboard.writeText('priyeshpandey2000@gmail.com').then(()=>{this.innerHTML='<svg width=&quot;5&quot; height=&quot;5&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;><polyline points=&quot;20 6 9 17 4 12&quot;/></svg>';setTimeout(()=>{this.innerHTML='<svg width=&quot;5&quot; height=&quot;5&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;><rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;13&quot; height=&quot;13&quot; rx=&quot;2&quot;/><path d=&quot;M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1&quot;/></svg>'},1200)})"
+            class="text-gray-400 hover:text-neon transition-colors cursor-pointer flex items-center"
+            title="Copy email"
+          ><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+        </span>
       </div>
     </section>
 
@@ -68,10 +77,11 @@ const [sphota, ...otherExperience] = experience;
 
     <!-- Footer -->
     <footer class="border-t border-border pt-6 flex justify-between items-center">
-      <span class="font-mono text-[10px] uppercase tracking-widest text-gray-700">priyeshpandey.com</span>
+      <span class="font-mono text-[10px] text-gray-700">priyeshpandey.com</span>
       <span class="font-mono text-[10px] text-gray-700">{new Date().getFullYear()}</span>
     </footer>
 
   </div>
 
+</main>
 </Layout>
