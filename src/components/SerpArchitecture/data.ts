@@ -201,7 +201,7 @@ export const initialNodes: Node<ArchNodeData>[] = [
 ];
 
 const HOT = { stroke: '#00FF94', strokeWidth: 1 };
-const REF = { stroke: '#2A2A2A', strokeWidth: 1 };
+const REF = { stroke: '#A1A1AA', strokeWidth: 1 };
 
 export const initialEdges: Edge[] = [
   { id: 'api-queue',       source: 'api',          target: 'queue',        type: 'smoothstep', animated: true,  style: HOT },

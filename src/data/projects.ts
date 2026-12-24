@@ -8,11 +8,10 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'Noteflux',
-    description: 'Cross-platform desktop dictation app with system-level audio capture, global hotkeys, local (Whisper) + cloud transcription, and an LLM transformation pipeline for post-transcription formatting — works across any app or text field.',
+    name: 'NoteFlux',
+    description: 'Mac dictation app (Windows waitlist open) with system-level audio capture, global hotkeys, local (Whisper) + cloud transcription, and an LLM transformation pipeline for post-transcription formatting — works across any app or text field.',
     tags: ['Tauri', 'Rust', 'NextJS', 'Supabase', 'Svelte'],
     link: 'https://noteflux.app/',
-    github: 'https://github.com/PriyeshPandey2000/noteflux-app',
   },
   {
     name: 'AI Video Clipper',
@@ -22,8 +21,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Indian Bank Statement Parser',
-    description: 'Converts Indian bank statement PDFs to structured CSV. Handles inconsistent formats across major Indian banks.',
-    tags: ['TypeScript'],
+    description: 'Converts bank statement PDFs from 6 Indian banks into structured CSV. Detects the bank automatically, reads multi-page tables, and checks every row against the running balance. Improved OCR recall from 74% to 99.6%.',
+    tags: ['TypeScript', 'Express', 'NextJS', 'Tesseract OCR'],
     github: 'https://github.com/PriyeshPandey2000/indian-bank-statement-parser',
   },
 ];

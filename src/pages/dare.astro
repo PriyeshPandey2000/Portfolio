@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DarePage from '../components/Lab/Board';
+
+const site = 'https://www.priyeshpandey.com';
+const title = 'Dare Me · Priyesh Pandey';
+const description = 'I build apps and they’ve made me $0. Dare me to get my first paying user. I’ll post what happened.';
+const image = `${site}/dare-card.png`;
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="canonical" href={`${site}/dare`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${site}/dare`} />
+    <meta property="og:title" content="Dare me to get my first paying user" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cartoon Priyesh holding an empty wallet next to the words: Dare me to get my first paying user." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@priyesh_exe" />
+  </Fragment>
+  <main>
+    <DarePage client:only="react" />
+  </main>
+</Layout>

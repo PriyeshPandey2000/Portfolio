@@ -1,17 +1,18 @@
 import { memo } from 'react';
-import { Handle, Position, type NodeProps } from '@xyflow/react';
+import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
 import type { ArchNodeData } from './data';
+import { NodeIcon } from './Detail';
 
-function ArchNodeComponent({ data, selected }: NodeProps<ArchNodeData>) {
+function ArchNodeComponent({ data, selected }: NodeProps<Node<ArchNodeData>>) {
   return (
     <div
       style={{
         background: '#0A0A0A',
-        border: `1px solid ${selected ? '#00FF94' : '#1F1F1F'}`,
+        border: `1px solid ${selected ? '#00FF94' : '#333333'}`,
         padding: '9px 13px',
         minWidth: 148,
         cursor: 'pointer',
-        boxShadow: selected ? '0 0 18px rgba(0,255,148,0.10)' : 'none',
+        boxShadow: selected ? '0 0 18px rgba(0,255,148,0.25)' : 'none',
         transition: 'border-color 0.15s, box-shadow 0.15s',
         fontFamily: 'JetBrains Mono, monospace',
       }}
@@ -28,23 +29,15 @@ function ArchNodeComponent({ data, selected }: NodeProps<ArchNodeData>) {
         style={{ background: 'transparent', border: '1px solid #2A2A2A', width: 6, height: 6, left: -4 }}
       />
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        {data.iconPath ? (
-          <img
-            src={data.iconPath === 'bullmq' ? `/icons/bullmq.png` : `/icons/${data.iconPath}.svg`}
-            alt={data.label}
-            style={{ width: 15, height: 15, objectFit: 'contain', flexShrink: 0, opacity: 0.9 }}
-          />
-        ) : (
-          <span style={{ fontSize: 13, lineHeight: 1, flexShrink: 0 }}>{data.icon}</span>
-        )}
+        <NodeIcon data={data} size={18} />
         <div>
           <div
             style={{
               color: selected ? '#00FF94' : '#FFFFFF',
-              fontSize: 10,
+              fontSize: 12.5,
               fontWeight: 600,
               textTransform: 'uppercase',
-              letterSpacing: '0.07em',
+              letterSpacing: '0.02em',
               transition: 'color 0.15s',
               whiteSpace: 'nowrap',
             }}
@@ -53,10 +46,10 @@ function ArchNodeComponent({ data, selected }: NodeProps<ArchNodeData>) {
           </div>
           <div
             style={{
-              color: '#555B6E',
-              fontSize: 8.5,
+              color: '#9CA3AF',
+              fontSize: 10.5,
               textTransform: 'uppercase',
-              letterSpacing: '0.1em',
+              letterSpacing: '0.02em',
               marginTop: 3,
               whiteSpace: 'nowrap',
             }}

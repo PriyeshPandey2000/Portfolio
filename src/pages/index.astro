@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
+import HomeAvatar from '../components/HomeAvatar.astro';
 import SerpArchitecture from '../components/SerpArchitecture/index';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
@@ -9,9 +10,18 @@ import { contributions } from '../data/contributions';
 
 
 const [sphota, ...otherExperience] = experience;
+const description = 'Building distributed systems and developer tools. Currently at Sphota, Bangalore. See my work, projects and open source.';
 ---
 
-<Layout>
+<Layout title="Priyesh Pandey · Software Engineer" description={description}>
+<Fragment slot="head">
+  <link rel="canonical" href="https://www.priyeshpandey.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.priyeshpandey.com/" />
+  <meta property="og:title" content="Priyesh Pandey · Software Engineer" />
+  <meta property="og:description" content={description} />
+  <meta name="twitter:card" content="summary" />
+</Fragment>
 <main>
 
   <!-- Top constrained content -->
@@ -19,19 +29,28 @@ const [sphota, ...otherExperience] = experience;
 
     <!-- Header -->
     <section class="flex flex-col gap-5">
-      <div class="flex flex-col gap-1">
-        <span class="font-mono text-[10px] uppercase tracking-widest text-neon">// portfolio</span>
-        <h1 class="font-mono text-4xl font-bold text-white">Priyesh Pandey</h1>
-        <p class="font-mono text-xs text-gray-600 uppercase tracking-widest">Software Engineer · Bangalore, India</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-neon">// portfolio</span>
+            <h1 class="font-mono text-4xl font-bold text-white">Priyesh Pandey</h1>
+            <p class="font-mono text-xs text-gray-400 uppercase tracking-widest">Software Engineer · Bangalore, India</p>
+          </div>
+          <p class="text-gray-300 text-base leading-relaxed max-w-md">
+            Building distributed systems and developer tools. Currently at Sphota.
+          </p>
+        </div>
+        <HomeAvatar />
       </div>
-      <p class="text-gray-400 text-sm leading-relaxed max-w-md">
-        Building distributed systems and developer tools. Currently at Sphota.
-      </p>
       <div class="flex flex-wrap gap-0 border border-border divide-x divide-border w-fit">
-        <a href="https://github.com/PriyeshPandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">GitHub ↗</a>
-        <a href="https://linkedin.com/in/priyeshpandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">LinkedIn ↗</a>
+        <a href="/Priyesh-Pandey-Resume.pdf" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] uppercase tracking-widest text-neon bg-neon/5 hover:bg-neon/10 transition-colors px-4 py-2">View CV ↗</a>
+        <a href="/Priyesh-Pandey-Resume.pdf" download="Priyesh-Pandey-Resume.pdf" class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2" title="Download CV">Download ↓</a>
+        <a href="/dare" class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">Dare me →</a>
+        <a href="https://github.com/PriyeshPandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">GitHub ↗</a>
+        <a href="https://x.com/priyesh_exe" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">X ↗</a>
+        <a href="https://linkedin.com/in/priyeshpandey2000" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon hover:bg-neon/5 transition-colors px-4 py-2">LinkedIn ↗</a>
         <span class="flex items-center gap-2 px-4 py-2">
-          <span class="font-mono text-[10px] text-gray-400 select-all">priyeshpandey2000@gmail.com</span>
+          <span class="font-mono text-[11px] text-gray-400 select-all">priyeshpandey2000@gmail.com</span>
           <button
             onclick="navigator.clipboard.writeText('priyeshpandey2000@gmail.com').then(()=>{this.innerHTML='<svg width=&quot;10&quot; height=&quot;10&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;><polyline points=&quot;20 6 9 17 4 12&quot;/></svg>';setTimeout(()=>{this.innerHTML='<svg width=&quot;10&quot; height=&quot;10&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;><rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;13&quot; height=&quot;13&quot; rx=&quot;2&quot;/><path d=&quot;M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1&quot;/></svg>'},1200)})"
             class="text-gray-400 hover:text-neon transition-colors cursor-pointer flex items-center"
@@ -43,7 +62,7 @@ const [sphota, ...otherExperience] = experience;
 
     <!-- Experience label + Sphota item -->
     <section class="flex flex-col gap-4">
-      <span class="font-mono text-[10px] uppercase tracking-widest text-gray-600">// experience</span>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400">// experience</span>
       <div class="border border-border">
         <ExperienceItem item={sphota} />
       </div>
@@ -68,7 +87,7 @@ const [sphota, ...otherExperience] = experience;
 
     <!-- Projects -->
     <section class="flex flex-col gap-4">
-      <span class="font-mono text-[10px] uppercase tracking-widest text-gray-600">// projects</span>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400">// projects</span>
       <div class="flex flex-col border border-border divide-y divide-border">
         {projects.map((project) => (
           <ProjectCard project={project} />
@@ -78,22 +97,22 @@ const [sphota, ...otherExperience] = experience;
 
     <!-- Open Source -->
     <section class="flex flex-col gap-4">
-      <span class="font-mono text-[10px] uppercase tracking-widest text-gray-600">// open source</span>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-gray-400">// open source</span>
       <div class="flex flex-col border border-border divide-y divide-border">
         {contributions.map((c) => (
           <div class="p-4 flex flex-col gap-2 hover:bg-neon/[0.03] transition-colors group">
             <div class="flex items-start justify-between gap-4">
               <a href={c.repoUrl} target="_blank" rel="noopener noreferrer"
-                class="font-mono text-[10px] uppercase tracking-widest text-gray-600 hover:text-neon transition-colors shrink-0">
+                class="font-mono text-[11px] uppercase tracking-widest text-gray-400 hover:text-neon transition-colors shrink-0">
                 {c.repo} ↗
               </a>
-              <span class={`font-mono text-[10px] px-1.5 py-0.5 shrink-0 border ${c.status === 'merged' ? 'text-neon border-neon/30' : 'text-gray-500 border-gray-700'}`}>{c.status}</span>
+              <span class={`font-mono text-[11px] px-1.5 py-0.5 shrink-0 border ${c.status === 'merged' ? 'text-neon border-neon/30' : 'text-gray-400 border-gray-700'}`}>{c.status}</span>
             </div>
             <a href={c.url} target="_blank" rel="noopener noreferrer"
-              class="font-mono text-xs font-semibold text-white group-hover:text-neon transition-colors leading-snug">
+              class="font-mono text-sm font-semibold text-white group-hover:text-neon transition-colors leading-snug">
               {c.pr}
             </a>
-            <p class="text-gray-500 text-xs leading-relaxed">{c.description}</p>
+            <p class="text-gray-300 text-sm leading-relaxed">{c.description}</p>
           </div>
         ))}
       </div>
@@ -104,8 +123,8 @@ const [sphota, ...otherExperience] = experience;
 </main>
 
 <footer class="max-w-2xl mx-auto px-6 pb-16 border-t border-border pt-6 flex justify-between items-center">
-  <span class="font-mono text-[10px] text-gray-700">priyeshpandey.com</span>
-  <span class="font-mono text-[10px] text-gray-700">{new Date().getFullYear()}</span>
+  <span class="font-mono text-[11px] text-gray-400">priyeshpandey.com</span>
+  <span class="font-mono text-[11px] text-gray-400">{new Date().getFullYear()}</span>
 </footer>
 
 </Layout>

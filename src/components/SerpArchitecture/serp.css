@@ -1,0 +1,44 @@
+/* System architecture on the homepage */
+
+.serp { font-family: 'JetBrains Mono', monospace; }
+.serp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 12px 16px; border-bottom: 1px solid #1f1f1f; font-size: 12px; color: #9ca3af; }
+.serp-title { color: #00ff94; }
+
+.serp-split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+.serp-canvas { height: 860px; }
+
+/* the panel follows the scroll, so it's always next to what you clicked */
+.serp-side { border-left: 1px solid #1f1f1f; background: #0d0d0d; }
+.serp-panel { position: sticky; top: 0; display: flex; flex-direction: column; max-height: 100vh; overflow-y: auto; padding: 24px; }
+.serp-fade { animation: serpFadeIn 0.18s ease-out; }
+.serp-panel header { scroll-margin: 24px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.serp-panel h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; color: #00ff94; }
+.serp-panel header span { font-size: 12px; color: #9ca3af; }
+.serp-panel nav { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid #262626; font-size: 12px; color: #9ca3af; }
+.serp-panel button { padding: 9px 14px; border: 1px solid #3f3f46; background: none; color: #e5e7eb; font: inherit; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.serp-panel button:hover:not(:disabled) { color: #00ff94; border-color: #00ff94; }
+.serp-panel button:disabled { opacity: 0.35; cursor: default; }
+.serp-panel button:focus-visible, .serp-list summary:focus-visible { outline: 2px solid #00ff94; outline-offset: 2px; }
+
+.serp-detail { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; color: #d1d5db; }
+.serp-detail p { margin: 0; }
+.serp-detail .serp-what { font-size: 15px; color: #f3f4f6; }
+.serp-detail h4 { margin: 20px 0 6px; font-size: 13px; font-weight: 600; color: #9ca3af; }
+.serp-detail dl { display: grid; gap: 8px; margin: 0; }
+.serp-detail dt { color: #f3f4f6; }
+.serp-detail dd { margin: 0; color: #9ca3af; }
+.serp-detail ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 0; padding: 0; list-style: none; }
+.serp-detail li { padding: 3px 8px; border: 1px solid #2f2f2f; font: 500 11px/1.4 'JetBrains Mono', monospace; color: #9ca3af; }
+
+.serp-list { margin: 0; padding: 0; list-style: none; }
+.serp-list > li + li { border-top: 1px solid #1f1f1f; }
+.serp-list summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; list-style: none; cursor: pointer; }
+.serp-list summary::-webkit-details-marker { display: none; }
+.serp-list summary::after { content: '+'; margin-left: auto; font-size: 18px; color: #9ca3af; }
+.serp-list details[open] summary::after { content: '−'; color: #00ff94; }
+.serp-list b { display: block; font-size: 14px; color: #fff; }
+.serp-list details[open] b { color: #00ff94; }
+.serp-list small { font-size: 12px; color: #9ca3af; }
+.serp-list .serp-detail { padding: 2px 16px 22px; }
+
+@media (prefers-reduced-motion: reduce) { .serp-fade { animation: none; } }

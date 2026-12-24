@@ -1,0 +1,37 @@
+/* How the cartoon looks. Shared by the lab and the homepage. */
+
+.av path, .av rect, .av ellipse, .av circle { stroke: #0c0a09; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.c-skin { fill: #dca680; }
+.c-face { fill: #e3b08b; }
+.c-hair { fill: #17110e; }
+.c-hoodie { fill: #1f2d27; }
+.c-hood { fill: none; }
+.c-pocket { fill: #19241f; }
+.av .c-string { fill: none; stroke: #00ff94; stroke-width: 2.2; }
+.av .c-aglet { fill: #00ff94; stroke-width: 1.5; }
+.c-logo { font: 700 13px 'JetBrains Mono', monospace; fill: #00ff94; opacity: 0.85; }
+.av .c-arm-out { fill: none; stroke-width: 19; }
+.av .c-arm { fill: none; stroke: #1f2d27; stroke-width: 13; }
+.c-pants { fill: #2b3a55; }
+.c-shoe { fill: #f5f5f4; }
+.av .c-stripe { fill: none; stroke: #00ff94; stroke-width: 2.5; }
+.c-wallet { fill: #7c4a2a; }
+.av .c-wallet-in { fill: none; stroke: #3b2314; stroke-width: 2; }
+.c-cash { font: 700 14px 'JetBrains Mono', monospace; fill: #00ff94; }
+.av .c-brow { fill: none; stroke-width: 3.4; }
+.av .c-eye { fill: #fff; stroke-width: 2.4; }
+.av .c-pupil { fill: #0c0a09; stroke: none; }
+.av .c-glint { fill: #fff; stroke: none; }
+.av .c-blush { fill: #ec8a7c; opacity: 0.4; stroke: none; }
+.av .c-mouth { fill: none; stroke-width: 2.6; }
+.av .c-mouth-open { fill: #4a1d14; stroke-width: 2.4; }
+.av .c-specs { fill: none; stroke: #2a2320; stroke-width: 1.6; }
+.av-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+.av-gaze { transition: transform 0.12s ease-out; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+.av-talk { transform-box: fill-box; transform-origin: center; animation: tvTalk 0.28s ease-in-out infinite alternate; }
+@keyframes tvTalk { from { transform: scaleY(0.3); } to { transform: scaleY(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-eyes, .av-talk { animation: none; }
+}

@@ -1,84 +1,131 @@
-import { useState, useCallback } from 'react';
-import { ReactFlow, Background, Controls, type Node, type NodeMouseHandler } from '@xyflow/react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactFlow, Background, Controls, type NodeMouseHandler } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { initialNodes, initialEdges, type ArchNodeData } from './data';
+import './serp.css';
+import { initialNodes, initialEdges } from './data';
 import { ArchNode } from './ArchNode';
-import { DetailPanel } from './DetailPanel';
+import { Detail, NodeIcon } from './Detail';
 
 const nodeTypes = { archNode: ArchNode };
+const WIDE = '(min-width: 1000px)';
 
 export default function SerpArchitecture() {
-  const [selected, setSelected] = useState<Node<ArchNodeData> | null>(null);
-
-  const onNodeClick: NodeMouseHandler = useCallback((_evt, node) => {
-    setSelected(prev => prev?.id === node.id ? null : (node as Node<ArchNodeData>));
-  }, []);
-
-  const onPaneClick = useCallback(() => {
-    setSelected(null);
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   return (
-    <div style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-      {/* Canvas header */}
-      <div
-        style={{
-          padding: '10px 16px',
-          borderBottom: '1px solid #1F1F1F',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <span style={{ color: '#00FF94', fontSize: 9.5, textTransform: 'uppercase', letterSpacing: '0.12em' }}>
-          // system architecture
-        </span>
-        <span style={{ color: '#6B7280', fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-          select a component to go in depth
-        </span>
+    <div className="serp">
+      <div className="serp-head">
+        <span className="serp-title">// system architecture</span>
+        <span>{wide ? 'click any part to see how it works' : 'tap any part to see how it works'}</span>
       </div>
+      {wide ? <Diagram /> : <PartList />}
+    </div>
+  );
+}
 
-      {/* React Flow canvas */}
-      <div style={{ height: 900, width: '100%', background: '#121212' }}>
+/* ───────── wide screens: the diagram, with the explanation beside it ───────── */
+
+function Diagram() {
+  // starts on the first part, so it's clear what the panel is for
+  const [index, setIndex] = useState(0);
+  const current = initialNodes[index];
+  const heading = useRef<HTMLElement>(null);
+
+  // picking a part near the bottom: make sure its title is on screen
+  const shown = useRef(index);
+  useEffect(() => {
+    if (shown.current === index) return;
+    shown.current = index;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    heading.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }, [index]);
+
+  const nodes = useMemo(() => initialNodes.map((n, i) => ({ ...n, selected: i === index })), [index]);
+  const edges = useMemo(
+    () =>
+      initialEdges.map(e => {
+        const touches = e.source === current.id || e.target === current.id;
+        return { ...e, zIndex: touches ? 1 : 0, style: { ...e.style, ...(touches ? { stroke: '#00FF94', strokeWidth: 2 } : { opacity: 0.35 }) } };
+      }),
+    [current.id],
+  );
+
+  const onNodeClick: NodeMouseHandler = useCallback((_evt, node) => {
+    setIndex(initialNodes.findIndex(n => n.id === node.id));
+  }, []);
+
+  return (
+    <div className="serp-split">
+      <div className="serp-canvas">
         <ReactFlow
-          nodes={initialNodes.map(n => ({
-            ...n,
-            selected: n.id === selected?.id,
-          }))}
-          edges={initialEdges}
+          nodes={nodes}
+          edges={edges}
           nodeTypes={nodeTypes}
           onNodeClick={onNodeClick}
-          onPaneClick={onPaneClick}
           fitView
-          fitViewOptions={{ padding: 0.06 }}
+          fitViewOptions={{ padding: 0.04 }}
           nodesDraggable={false}
           nodesConnectable={false}
-          elementsSelectable={true}
+          elementsSelectable
           zoomOnScroll={false}
-          zoomOnPinch={true}
-          panOnDrag={true}
+          zoomOnPinch
+          panOnDrag
           preventScrolling={false}
           proOptions={{ hideAttribution: true }}
-          style={{ background: '#121212' }}
-          defaultEdgeOptions={{
-            style: { strokeWidth: 1 },
-          }}
         >
-          <Background color="#141414" gap={28} size={1} />
-          <Controls
-            style={{
-              background: '#121212',
-              border: '1px solid #1F1F1F',
-              borderRadius: 0,
-              boxShadow: 'none',
-            }}
-            showInteractive={false}
-          />
+          <Background color="#1c1c1c" gap={28} size={1} />
+          <Controls showInteractive={false} style={{ background: '#121212', border: '1px solid #1F1F1F', borderRadius: 0, boxShadow: 'none' }} />
         </ReactFlow>
       </div>
 
-      {/* Detail panel */}
-      <DetailPanel node={selected} onClose={() => setSelected(null)} />
+      <div className="serp-side">
+        <aside className="serp-panel" aria-live="polite">
+          <div key={current.id} className="serp-fade">
+            <header ref={heading}>
+              <NodeIcon data={current.data} size={26} />
+              <div>
+                <h3>{current.data.label}</h3>
+                <span>{current.data.sublabel}</span>
+              </div>
+            </header>
+            <Detail data={current.data} />
+          </div>
+          <nav aria-label="Step through the system">
+            <button type="button" disabled={index === 0} onClick={() => setIndex(index - 1)}>← back</button>
+            <span>{index + 1} / {initialNodes.length}</span>
+            <button type="button" disabled={index === initialNodes.length - 1} onClick={() => setIndex(index + 1)}>next →</button>
+          </nav>
+        </aside>
+      </div>
     </div>
+  );
+}
+
+/* ───────── phones: the same parts in order, opening in place ───────── */
+
+function PartList() {
+  return (
+    <ol className="serp-list">
+      {initialNodes.map(n => (
+        <li key={n.id}>
+          <details name="serp-part">
+            <summary>
+              <NodeIcon data={n.data} size={20} />
+              <span>
+                <b>{n.data.label}</b>
+                <small>{n.data.sublabel}</small>
+              </span>
+            </summary>
+            <Detail data={n.data} />
+          </details>
+        </li>
+      ))}
+    </ol>
   );
 }
