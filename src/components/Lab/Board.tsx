@@ -179,7 +179,7 @@ function Apps() {
     <section id="apps" className="lab-sec">
       <header className="sec-head">
         <h2 className="sec-title">the apps</h2>
-        <p className="sec-sub">NoteFlux is my main focus right now. The other two are free, so try them too.</p>
+        <p className="sec-sub">NoteFlux is my main focus right now. The other two are free and still in early stages. Try them and tell me what breaks.</p>
       </header>
 
       <article className="flag">
